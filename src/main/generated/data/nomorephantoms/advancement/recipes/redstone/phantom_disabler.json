@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nomorephantoms:phantom_disabler"
+        "recipes": "nomorephantoms:phantom_disabler"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -31,7 +31,7 @@ public class ModBlocks {
 
     private static void registerBlockItem(String name, Block block) {
         Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(Nomorephantoms.MOD_ID, name),
-                new BlockItem(block, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Nomorephantoms.MOD_ID, name)))
+                new BlockItem(block, new Item.Properties().stacksTo(1).setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Nomorephantoms.MOD_ID, name)))
                         .useBlockDescriptionPrefix()));
     }
 
