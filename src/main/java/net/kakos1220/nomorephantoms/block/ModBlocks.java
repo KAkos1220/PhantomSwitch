@@ -10,19 +10,19 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 public class ModBlocks {
 
     public static final Block phantom_disabler = registerBlock("phantom_disabler",
             new PhantomDisabler(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Nomorephantoms.MOD_ID, "phantom_disabler")))
-                    .mapColor(DyeColor.GRAY).strength(3.0f,6.0F)
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY).strength(3.0f,6.0F)
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
 
     private static Block registerBlock(String name, Block block) {
         registerBlockItem(name, block);
