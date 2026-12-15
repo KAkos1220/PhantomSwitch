@@ -50,7 +50,7 @@ tasks.named("build") {
 }
 
 tasks.named("jar") {
-	archiveFileName = "${project_name}_${minecraft_version}_v${mod_version}.jar"
+	archiveFileName = "${project_name}-${minecraft_version}-v${mod_version}.jar"
 }
 
 java {
