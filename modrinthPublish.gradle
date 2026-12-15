@@ -152,6 +152,7 @@ Version: ${project.findProperty('mod_version')}"""
             game_versions: versions,
             loaders: ['fabric'],
             version_type: 'release',
+            featured: true,
             dependencies: [
                     [
                             project_id: 'P7dR8mSH',
