@@ -85,7 +85,7 @@ def updateLatest() {
     def client = HttpClient.newHttpClient()
     def boundary = UUID.randomUUID().toString()
 
-    def request1 = HttpRequest.newBuilder()
+    def request = HttpRequest.newBuilder()
             .uri(URI.create("https://minecraft.curseforge.com/api/projects/${project.findProperty('curseforge_project_id')}/update-file"))
             .header('X-Api-Token', token)
             .header('Content-Type', "multipart/form-data; boundary=${boundary}")
@@ -94,27 +94,7 @@ def updateLatest() {
                             'Content-Disposition: form-data; name="metadata"\r\n\r\n' +
                             JsonOutput.toJson([
                                     fileID: project.findProperty('curseforge_latest_release-id_cache') as int,
-                                    gameVersionNames: versions + ['Fabric'] + envTags
-                            ]) +
-                            "\r\n--${boundary}--\r\n"
-            ))
-            .build()
-
-    def response1 = client.send(request1, HttpResponse.BodyHandlers.ofString())
-
-    if (response1.statusCode() < 200 || response1.statusCode() >= 300) {
-        throw new GradleException("Curseforge request failed: ${response1.body()}")
-    }
-
-    def request2 = HttpRequest.newBuilder()
-            .uri(URI.create("https://minecraft.curseforge.com/api/projects/${project.findProperty('curseforge_project_id')}/update-file"))
-            .header('X-Api-Token', token)
-            .header('Content-Type', "multipart/form-data; boundary=${boundary}")
-            .POST(HttpRequest.BodyPublishers.ofString(
-                    "--${boundary}\r\n" +
-                            'Content-Disposition: form-data; name="metadata"\r\n\r\n' +
-                            JsonOutput.toJson([
-                                    fileID: project.findProperty('curseforge_latest_release-id_cache') as int,
+                                    gameVersionNames: versions + ['Fabric'] + envTags,
                                     changelog: changelog,
                                     changelogType: 'markdown'
                             ]) +
@@ -122,10 +102,10 @@ def updateLatest() {
             ))
             .build()
 
-    def response2 = client.send(request2, HttpResponse.BodyHandlers.ofString())
+    def response = client.send(request, HttpResponse.BodyHandlers.ofString())
 
-    if (response2.statusCode() < 200 || response2.statusCode() >= 300) {
-        throw new GradleException("CurseForge request failed: ${response2.body()}")
+    if (response.statusCode() < 200 || response.statusCode() >= 300) {
+        throw new GradleException("CurseForge request failed: ${response.body()}")
     }
 }
 
